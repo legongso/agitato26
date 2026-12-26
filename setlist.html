@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Setlist - 2026 AGITATO</title>
+    <link rel="icon" type="image/png" href="poster.png">
+    <link rel="apple-touch-icon" href="poster.png">
+    <meta name="description" content="2026 AGITATO SETLIST - THE 11TH BAND CONCERT: WHY STOP NOW">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="2026 AGITATO">
+    <meta property="og:title" content="Setlist - 2026 AGITATO">
+    <meta property="og:description" content="THE 11TH BAND CONCERT: WHY STOP NOW • 2026 AGITATO 셋리스트">
+    <meta property="og:image" content="poster.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Setlist - 2026 AGITATO">
+    <meta name="twitter:description" content="THE 11TH BAND CONCERT: WHY STOP NOW • 2026 AGITATO 셋리스트">
+    <meta name="twitter:image" content="poster.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .team-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.6rem;
+            width: 100%;
+            max-width: 900px;
+            margin-bottom: 2rem;
+        }
+
+        .team-tab {
+            padding: 0.55rem 1.15rem;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            color: var(--text-white);
+            background: rgba(18, 12, 10, 0.75);
+            border: 1px solid var(--crimson);
+            cursor: pointer;
+            transition: background 0.2s ease, border-color 0.2s ease;
+        }
+
+        .team-tab:hover {
+            background: rgba(158, 32, 18, 0.45);
+        }
+
+        .team-tab.active {
+            background: var(--crimson);
+            border-color: var(--text-white);
+        }
+
+        .setlist-card {
+            width: 100%;
+            max-width: 680px;
+            background: rgba(255, 255, 255, 0.96);
+            color: #141414;
+            padding: clamp(1.8rem, 4vw, 2.8rem) clamp(1.4rem, 4vw, 2.5rem);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            margin-bottom: 2.2rem;
+            text-align: center;
+        }
+
+        .setlist-team-title {
+            font-size: clamp(1.6rem, 4vw, 2.1rem);
+            font-weight: 900;
+            letter-spacing: 0.04em;
+            color: #111;
+            margin-bottom: 1.2rem;
+        }
+
+        .album-covers {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1.6rem;
+        }
+
+        .album-cover {
+            width: clamp(120px, 28vw, 175px);
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            border: 1px solid #d4d4d4;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.14);
+        }
+
+        .setlist-songs {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+            margin-bottom: 1.8rem;
+        }
+
+        .setlist-songs li {
+            font-size: clamp(0.98rem, 2.5vw, 1.12rem);
+            font-weight: 600;
+            color: #2b2b2b;
+            line-height: 1.5;
+        }
+
+        .setlist-members {
+            border-top: 1px solid #e2e2e2;
+            padding-top: 1.3rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+            align-items: center;
+        }
+
+        .member-row {
+            display: flex;
+            gap: 0.9rem;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .member-pos {
+            font-weight: 700;
+            color: var(--crimson);
+            min-width: 78px;
+            text-align: right;
+        }
+
+        .member-names {
+            font-weight: 600;
+            color: #222;
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+    <div class="stage-bg"></div>
+    <div class="stage-vignette"></div>
+
+    <nav class="subpage-nav">
+        <a href="index.html" class="subpage-brand">AGITATO</a>
+        <div class="subpage-links">
+            <a href="members.html">Lineup</a>
+            <a href="setlist.html" class="active">Setlist</a>
+        </div>
+    </nav>
+
+    <main class="main-container">
+        <div class="page-header">
+            <p class="concert-kicker">AGITATO 2026 PROGRAM</p>
+            <h1 class="page-title">Setlist</h1>
+            <p class="page-subtitle">THE 11TH BAND CONCERT • WHY STOP NOW</p>
+        </div>
+
+        <div class="team-tabs" id="team-tabs"></div>
+
+        <section class="setlist-card" id="setlist-card"></section>
+
+        <div class="nav-buttons">
+            <a class="nav-btn secondary" href="index.html"><i class="fas fa-arrow-left"></i> Home</a>
+            <a class="nav-btn" href="members.html"><i class="fas fa-users"></i> Members</a>
+        </div>
+    </main>
+
+    <footer class="footer-info">
+        <div class="social-links">
+            <a href="https://www.instagram.com/kis_agitato/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Instagram">
+                <i class="fab fa-instagram"></i>
+            </a>
+            <a href="https://www.youtube.com/@kis_agitato" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="YouTube">
+                <i class="fab fa-youtube"></i>
+            </a>
+        </div>
+        <p>LOCATION: 21 TAN PHU DISTRICT 7, KOREAN INTERNATIONAL SCHOOL</p>
+        <p>DATE: 2026.12.26 SAT 5:00PM | FREE ENTRY / GATE OPENS AT 4:30PM</p>
+        <p class="sponsors">KOREAN INTERNATIONAL SCHOOL HCMC &nbsp;•&nbsp; YBK STUDIO</p>
+    </footer>
+
+    <script>
+        const setlistData = [
+            {
+                team: "OPENING",
+                songs: ["Last Day - 터치드"],
+                members: [
+                    { pos: "Guitar", names: "임시온, 임재민" },
+                    { pos: "Bass", names: "나재겸" },
+                    { pos: "Drum", names: "강지완" },
+                    { pos: "Keyboard", names: "강주하" }
+                ]
+            },
+            {
+                team: "서윤팀",
+                songs: ["Timelapse - 태연", "Highlight - 터치드"],
+                members: [
+                    { pos: "Vocal", names: "노서윤" },
+                    { pos: "Guitar", names: "박태겸, 김태휘" },
+                    { pos: "Bass", names: "윤효언" },
+                    { pos: "Drum", names: "김지환" },
+                    { pos: "Keyboard", names: "김민이" }
+                ]
+            },
+            {
+                team: "슬기팀",
+                songs: ["Loveholic - 러브홀릭", "Antifreeze - 백예린"],
+                members: [
+                    { pos: "Vocal", names: "장슬기" },
+                    { pos: "Guitar", names: "김재준, 임재민" },
+                    { pos: "Bass", names: "나재겸" },
+                    { pos: "Drum", names: "김민기" },
+                    { pos: "Keyboard", names: "강주하" }
+                ]
+            },
+            {
+                team: "소윤팀",
+                songs: ["백일몽 - 유다빈밴드", "시간을 달리네 - 한로로"],
+                members: [
+                    { pos: "Vocal", names: "민소윤" },
+                    { pos: "Guitar", names: "박태겸, 김태휘" },
+                    { pos: "Bass", names: "배서진" },
+                    { pos: "Drum", names: "김지환" },
+                    { pos: "Keyboard", names: "김민이" }
+                ]
+            },
+            {
+                team: "LUNATIC",
+                songs: [
+                    "하얀그리움 - 프로미스나인",
+                    "Pocket Locket - Aliana Castillo",
+                    "Mi gente - J Balvin & Willy William",
+                    "DNA. + TV off - Kendrick Lamar",
+                    "짧은 치마 - AOA",
+                    "Bad - 에이티즈"
+                ],
+                members: []
+            },
+            {
+                team: "민이팀",
+                songs: [
+                    "ZENZENZENSE - RADWIMPS",
+                    "사랑이라 했던 말속에서 - 캔트비블루",
+                    "ㅈㅣㅂ - 한로로"
+                ],
+                members: [
+                    { pos: "Vocal", names: "김민이" },
+                    { pos: "Guitar", names: "박태겸, 김태휘" },
+                    { pos: "Bass", names: "배서진" },
+                    { pos: "Drum", names: "서동현" },
+                    { pos: "Keyboard", names: "민소윤" }
+                ]
+            },
+            {
+                team: "CIS",
+                songs: ["Some Like It Hot - SPYAIR", "넌 내게 반했어 - 노브레인"],
+                members: []
+            },
+            {
+                team: "민희팀",
+                songs: ["Love Attack - 리센느", "오리날다 - 체리필터"],
+                members: [
+                    { pos: "Vocal", names: "김민희" },
+                    { pos: "Guitar", names: "임시온, 김재준" },
+                    { pos: "Bass", names: "윤효언" },
+                    { pos: "Drum", names: "강지완" },
+                    { pos: "Keyboard", names: "김지윤" }
+                ]
+            },
+            {
+                team: "수아팀",
+                songs: ["우리의 꿈 - 코요태", "낭만고양이 - 체리필터"],
+                members: [
+                    { pos: "Vocal", names: "황수아" },
+                    { pos: "Guitar", names: "정승우, 임재민" },
+                    { pos: "Bass", names: "이유마" },
+                    { pos: "Drum", names: "김민기" },
+                    { pos: "Keyboard", names: "백아인" }
+                ]
+            },
+            {
+                team: "준우팀",
+                songs: ["맨정신 - 빅뱅", "좋지 아니한가 - 크라잉넛"],
+                members: [
+                    { pos: "Vocal", names: "김준우" },
+                    { pos: "Guitar", names: "정승우, 임시온" },
+                    { pos: "Bass", names: "나재겸" },
+                    { pos: "Drum", names: "강지완" },
+                    { pos: "Keyboard", names: "강주하" }
+                ]
+            },
+            {
+                team: "???",
+                songs: ["SECRET STAGE"],
+                members: []
+            }
+        ];
+
+        const albumCovers = {
+            "OPENING": ["elbum/lastday.jpeg"],
+            "서윤팀": ["elbum/timelapse.jpg", "elbum/highlight.jpg"],
+            "슬기팀": ["elbum/loveholic.jpeg", "elbum/antifreeze.jpeg"],
+            "소윤팀": ["elbum/baegilmong.jpg", "elbum/running-through-time.jpeg"],
+            "LUNATIC": [],
+            "민이팀": ["elbum/zenzenzense.jpeg", "elbum/words-of-love.jpeg", "elbum/jib.jpeg"],
+            "CIS": ["elbum/some-like-it-hot.jpeg", "elbum/you-fell-for-me.jpg"],
+            "민희팀": ["elbum/love-attack.jpeg", "elbum/flying-duck.jpg"],
+            "수아팀": ["elbum/our-dream.jpg", "elbum/romantic-cat.jpeg"],
+            "준우팀": ["elbum/sober.jpeg", "elbum/isnt-it-good.jpeg"],
+            "???": []
+        };
+
+        const tabsContainer = document.getElementById("team-tabs");
+        const cardContainer = document.getElementById("setlist-card");
+
+        function renderTeam(index) {
+            const item = setlistData[index];
+            document.querySelectorAll(".team-tab").forEach((btn, i) => {
+                btn.classList.toggle("active", i === index);
+            });
+
+            const covers = albumCovers[item.team] || [];
+            const coversHtml = covers.length > 0
+                ? `<div class="album-covers">${covers.map(src =>
+                    `<img class="album-cover" src="${src}" alt="${item.team} 앨범 커버" loading="lazy">`
+                ).join("")}</div>`
+                : "";
+            const songsHtml = item.songs.map(s => `<li>${s}</li>`).join("");
+            const membersHtml = item.members.length > 0
+                ? `<div class="setlist-members">${item.members.map(m =>
+                    `<div class="member-row"><span class="member-pos">${m.pos}</span><span class="member-names">${m.names}</span></div>`
+                ).join("")}</div>`
+                : "";
+
+            cardContainer.innerHTML = `
+                ${coversHtml}
+                <h2 class="setlist-team-title">${item.team}</h2>
+                <ul class="setlist-songs">${songsHtml}</ul>
+                ${membersHtml}
+            `;
+        }
+
+        setlistData.forEach((item, index) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "team-tab";
+            btn.textContent = item.team;
+            btn.addEventListener("click", () => renderTeam(index));
+            tabsContainer.appendChild(btn);
+        });
+
+        renderTeam(0);
+    </script>
+</body>
+</html>

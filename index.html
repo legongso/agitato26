@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026 AGITATO - WHY STOP NOW</title>
+    <link rel="icon" type="image/png" href="poster.png">
+    <link rel="apple-touch-icon" href="poster.png">
+    <meta name="description" content="THE 11TH BAND CONCERT: WHY STOP NOW • 2026.12.26 SAT 5:00PM • KOREAN INTERNATIONAL SCHOOL HCMC • FREE ENTRY">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="2026 AGITATO">
+    <meta property="og:title" content="2026 AGITATO - WHY STOP NOW">
+    <meta property="og:description" content="THE 11TH BAND CONCERT • 2026.12.26 SAT 5:00PM • KIS 호치민시한국국제학교 • FREE ENTRY (GATE OPENS 4:30PM)">
+    <meta property="og:image" content="poster.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="2026 AGITATO - WHY STOP NOW">
+    <meta name="twitter:description" content="THE 11TH BAND CONCERT • 2026.12.26 SAT 5:00PM • KIS 호치민시한국국제학교 • FREE ENTRY">
+    <meta name="twitter:image" content="poster.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="stage-bg"></div>
+    <div class="spotlight-beams"></div>
+    <div class="stage-vignette"></div>
+
+    <div class="sliding-bar">
+        <div class="sliding-text-container">
+            &nbsp; 21 TAN PHU DISTRICT 7 • KOREAN INTERNATIONAL SCHOOL HCMC • THE 11TH BAND CONCERT: WHY STOP NOW • 2026.12.26 SAT 5:00PM • FREE ENTRY / GATE OPENS AT 4:30PM &nbsp; • &nbsp;
+            21 TAN PHU DISTRICT 7 • KOREAN INTERNATIONAL SCHOOL HCMC • THE 11TH BAND CONCERT: WHY STOP NOW • 2026.12.26 SAT 5:00PM • FREE ENTRY / GATE OPENS AT 4:30PM &nbsp; • &nbsp;
+        </div>
+    </div>
+
+    <main class="main-container">
+        <p class="concert-kicker">THE 11TH BAND CONCERT</p>
+        <h2 class="concert-theme">WHY STOP NOW</h2>
+        <h1 class="agitato-wordmark">AGITATO</h1>
+
+        <div class="timer-container" id="countdown-box">
+            <div class="time-box">
+                <span class="time-val" id="days">00</span>
+                <span class="time-label">DAYS</span>
+            </div>
+            <div class="time-box">
+                <span class="time-val" id="hours">00</span>
+                <span class="time-label">HOURS</span>
+            </div>
+            <div class="time-box">
+                <span class="time-val" id="minutes">00</span>
+                <span class="time-label">MINUTES</span>
+            </div>
+            <div class="time-box">
+                <span class="time-val" id="seconds">00</span>
+                <span class="time-label">SECONDS</span>
+            </div>
+        </div>
+
+        <div class="nav-buttons">
+            <a class="nav-btn" href="members.html"><i class="fas fa-users"></i> Members</a>
+            <a class="nav-btn" href="setlist.html"><i class="fas fa-music"></i> Setlist</a>
+            <a class="nav-btn" href="tutorial.html"><i class="fas fa-video"></i> Tutorial</a>
+        </div>
+    </main>
+
+    <footer class="footer-info">
+        <div class="social-links">
+            <a href="https://www.instagram.com/kis_agitato/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Instagram">
+                <i class="fab fa-instagram"></i>
+            </a>
+            <a href="https://www.youtube.com/@kis_agitato" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="YouTube">
+                <i class="fab fa-youtube"></i>
+            </a>
+        </div>
+        <p>LOCATION: 21 TAN PHU DISTRICT 7, KOREAN INTERNATIONAL SCHOOL</p>
+        <p>DATE: 2026.12.26 SAT 5:00PM | FREE ENTRY / GATE OPENS AT 4:30PM</p>
+        <p class="sponsors">KOREAN INTERNATIONAL SCHOOL HCMC &nbsp;•&nbsp; YBK STUDIO &nbsp;•&nbsp; DNG WORKS</p>
+        <p style="margin-top:0.5rem; font-size:0.78rem; color:rgba(255,255,255,0.45);">
+            © 2026 AGITATO. ALL RIGHTS RESERVED.
+        </p>
+    </footer>
+
+    <script>
+        function startCountdown() {
+            const targetDate = new Date("2026-12-26T17:00:00+07:00").getTime();
+
+            const timerInterval = setInterval(function () {
+                const now = new Date().getTime();
+                const distance = targetDate - now;
+
+                if (distance < 0) {
+                    clearInterval(timerInterval);
+                    document.getElementById("countdown-box").innerHTML =
+                        "<div class='time-box' style='min-width:240px;'><span class='time-val' style='font-size:2rem;'>LIVE NOW</span><span class='time-label'>THE 11TH BAND CONCERT</span></div>";
+                    return;
+                }
+
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                document.getElementById("days").innerText = days < 10 ? "0" + days : days;
+                document.getElementById("hours").innerText = hours < 10 ? "0" + hours : hours;
+                document.getElementById("minutes").innerText = minutes < 10 ? "0" + minutes : minutes;
+                document.getElementById("seconds").innerText = seconds < 10 ? "0" + seconds : seconds;
+            }, 1000);
+        }
+
+        startCountdown();
+    </script>
+</body>
+</html>

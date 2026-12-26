@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutorial - 2026 AGITATO</title>
+    <link rel="icon" type="image/png" href="poster.png">
+    <link rel="apple-touch-icon" href="poster.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .video-wrapper {
+            width: 100%;
+            max-width: 960px;
+            background: #000;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            position: relative;
+        }
+
+        .video-wrapper video {
+            width: 100%;
+            height: auto;
+            max-height: 75vh;
+            display: block;
+            background: #000;
+        }
+
+        .unmute-hint {
+            display: none;
+            margin-top: 1rem;
+            padding: 0.6rem 1.2rem;
+            background: var(--crimson);
+            color: var(--text-white);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            cursor: pointer;
+        }
+
+        .unmute-hint.visible {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="stage-bg"></div>
+    <div class="stage-vignette"></div>
+
+    <nav class="subpage-nav">
+        <a href="index.html" class="subpage-brand">AGITATO</a>
+        <div class="subpage-links">
+            <a href="members.html">Lineup</a>
+            <a href="setlist.html">Setlist</a>
+        </div>
+    </nav>
+
+    <main class="main-container">
+        <div class="page-header">
+            <p class="concert-kicker">AGITATO 2026</p>
+            <h1 class="page-title">Tutorial</h1>
+        </div>
+
+        <div class="video-wrapper">
+            <video id="tutorial-video" autoplay playsinline controls preload="auto">
+                <source src="video/vid.mp4" type="video/mp4">
+                브라우저가 비디오 재생을 지원하지 않습니다.
+            </video>
+        </div>
+
+        <button id="unmute-btn" class="unmute-hint" type="button">
+            <i class="fas fa-volume-up"></i> 소리 켜기
+        </button>
+    </main>
+
+    <script>
+        const video = document.getElementById("tutorial-video");
+        const unmuteBtn = document.getElementById("unmute-btn");
+
+        async function tryAutoplay() {
+            try {
+                await video.play();
+            } catch (err) {
+                video.muted = true;
+                unmuteBtn.classList.add("visible");
+                try {
+                    await video.play();
+                } catch (_) {}
+            }
+        }
+
+        unmuteBtn.addEventListener("click", () => {
+            video.muted = false;
+            unmuteBtn.classList.remove("visible");
+        });
+
+        video.addEventListener("volumechange", () => {
+            if (!video.muted && video.volume > 0) {
+                unmuteBtn.classList.remove("visible");
+            }
+        });
+
+        tryAutoplay();
+    </script>
+</body>
+</html>
